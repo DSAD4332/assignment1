@@ -54,11 +54,11 @@ func readAmount(sc *bufio.Scanner) (float64, error) {
 	if !sc.Scan() {
 		return 0, errors.New("no input")
 	}
-	v, err := strconv.ParseFloat(strings.TrimSpace(sc.Text()), 64)
+	amount, err := strconv.ParseFloat(strings.TrimSpace(sc.Text()), 64)
 	if err != nil {
 		return 0, errors.New("invalid number")
 	}
-	return v, nil
+	return amount, nil
 }
 
 func RunMenu(sc *bufio.Scanner) {
